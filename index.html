@@ -999,5 +999,27 @@
     showScreen("skin");
     requestAnimationFrame(loop);
   </script>
+
+  <script type="module">
+    import { createTerraNet } from "./terrahub-net.js";
+
+    const params = new URLSearchParams(location.search);
+    const roomId = params.get("room") || "terrahub-lobby";
+
+    const net = createTerraNet({
+      roomId,
+      onPeerState(peer) {
+        // update or create remote player bug in your game state
+      },
+      onPeerEvent(ev) {
+        // show chat bubble, play emote, or mark leaf eaten
+      },
+      onPeerLeave(peerId) {
+        // remove that player's bug from the terrarium
+      },
+    });
+
+    window.terraNet = net;
+  </script>
 </body>
 </html>
